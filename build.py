@@ -13,7 +13,7 @@ from guides import GUIDES
 
 DOMAIN = 'https://vietnamese-learning.com'
 CONTACT = 'htquandev2026@gmail.com'
-APP_STORE = None   # e.g. 'https://apps.apple.com/app/id...'
+APP_STORE = 'https://apps.apple.com/app/d%E1%BA%A1-learn-vietnamese/id6836611819'
 GOOGLE_PLAY = None  # e.g. 'https://play.google.com/store/apps/details?id=com.dalearn.app'
 OTHER_APPS = [
     ('Animal World', 'https://htquandev2026.github.io/'),
@@ -22,16 +22,11 @@ OTHER_APPS = [
 # Official profiles, same name and link everywhere (see marketing/brand.md in
 # the app repo). Add each URL once the profile is live; they feed the
 # Organization sameAs, the About page and llms.txt.
-# Waitlist form while the app is not in both stores. Set WAITLIST_ACTION to a
-# form endpoint that takes a POST with an `email` field (Buttondown:
-# https://buttondown.com/api/emails/embed-subscribe/<username>, Formspree:
-# https://formspree.io/f/<id>). Left as None, the button opens an email to CONTACT.
-WAITLIST_ACTION = None
 # Google Search Console HTML-tag verification token (the content="..." value),
 # only needed if you verify with the meta tag instead of DNS.
 GSC_VERIFY = None
 # Date of the last real change to the home pages (sitemap lastmod).
-SITE_UPDATED = '2026-11-26'
+SITE_UPDATED = '2026-11-30'
 PROFILES = [
     # ('YouTube', 'https://www.youtube.com/@...'),
 ]
@@ -96,9 +91,6 @@ TEXT = {
         'contact': 'Contact', 'also': 'Also by us',
         'footer_note': 'We want every phrase to sound natural. '
                        'Found a mistake? Please tell us.',
-        'wl_btn': 'Join the waitlist', 'wl_ph': 'Your email',
-        'wl_note': 'One email when Dạ launches. No spam, unsubscribe any time.',
-        'wl_subject': 'Dạ waitlist', 'wl_body': 'Please email me when Dạ launches.',
     },
     'vi': {
         'title': 'Dạ: Học tiếng Việt để nói chuyện với gia đình',
@@ -155,9 +147,6 @@ TEXT = {
         'contact': 'Liên hệ', 'also': 'App khác của chúng tôi',
         'footer_note': 'Chúng tôi muốn câu nào cũng tự nhiên như người Việt nói. '
                        'Bạn thấy chỗ nào chưa đúng? Hãy báo cho chúng tôi.',
-        'wl_btn': 'Đăng ký nhận tin', 'wl_ph': 'Email của bạn',
-        'wl_note': 'Một email khi Dạ ra mắt. Không spam, huỷ lúc nào cũng được.',
-        'wl_subject': 'Đăng ký chờ Dạ', 'wl_body': 'Hãy báo cho tôi khi Dạ ra mắt.',
     },
     'ko': {
         'title': 'Dạ: 가족과 함께 쓰는 베트남어',
@@ -212,9 +201,6 @@ TEXT = {
         'contact': '문의', 'also': '다른 앱',
         'footer_note': '자연스러운 생활 베트남어를 목표로 합니다. 틀린 곳이 '
                        '있으면 알려 주세요.',
-        'wl_btn': '출시 알림 받기', 'wl_ph': '이메일',
-        'wl_note': 'Dạ 출시 때 이메일 한 통만 보내요. 스팸 없음, 언제든 해지 가능.',
-        'wl_subject': 'Dạ 출시 알림', 'wl_body': 'Dạ가 출시되면 알려 주세요.',
     },
     'zh': {
         'title': 'Dạ:和家人說越南語',
@@ -262,9 +248,6 @@ TEXT = {
         'privacy': '隱私權政策', 'support': '支援',
         'contact': '聯絡我們', 'also': '我們的其他 App',
         'footer_note': '內容力求自然、道地的日常越南語。發現錯誤?請告訴我們。',
-        'wl_btn': '加入等候名單', 'wl_ph': '你的 Email',
-        'wl_note': 'Dạ 上架時只寄一封信。不寄垃圾信,可隨時取消。',
-        'wl_subject': 'Dạ 等候名單', 'wl_body': 'Dạ 上架時請通知我。',
     },
 }
 
@@ -345,11 +328,6 @@ table.phrases td:first-child { color: var(--ink); font-weight: 900; }
 table.phrases td:last-child { color: var(--muted); }
 .cta { background: var(--soft); border-radius: 20px; padding: 4px 20px 20px; margin-top: 32px; }
 .cta h2 { margin-top: 18px; }
-.wl { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; max-width: 460px; }
-.wl input { flex: 1 1 200px; min-width: 0; padding: 12px 16px; border-radius: 999px; border: 2px solid var(--line);
-  background: var(--card); color: var(--ink); font: inherit; }
-.wl input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.wl button { border: 0; cursor: pointer; font: inherit; }
 .wl-note { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
 .table-wrap { overflow-x: auto; }
 .doc ol li, .doc ul li { margin: 4px 0; }
@@ -431,22 +409,6 @@ def badges(t):
     return '\n        '.join(out)
 
 
-def waitlist(t, source):
-    """Email sign-up shown until the app is in both stores."""
-    if APP_STORE and GOOGLE_PLAY:
-        return ''
-    note = f'<p class="wl-note">{e(t["wl_note"])}</p>'
-    if WAITLIST_ACTION:
-        return (f'<form class="wl" action="{e(WAITLIST_ACTION)}" method="post" target="_blank">'
-                f'<input type="email" name="email" required autocomplete="email" '
-                f'placeholder="{e(t["wl_ph"])}" aria-label="{e(t["wl_ph"])}">'
-                f'<input type="hidden" name="tag" value="{e(source)}">'
-                f'<button class="badge" type="submit">{e(t["wl_btn"])}</button></form>{note}')
-    href = (f'mailto:{CONTACT}?subject={quote(t["wl_subject"] + " (" + source + ")")}'
-            f'&body={quote(t["wl_body"])}')
-    return f'<div class="wl"><a class="badge" href="{href}">{e(t["wl_btn"])}</a></div>{note}'
-
-
 def landing(code, path):
     t = TEXT[code]
     root = '../' if path else ''
@@ -470,7 +432,6 @@ def landing(code, path):
     <div>
       <h1>{e(t['h1'])}</h1>
       <p>{e(t['lead'])}</p>
-      {waitlist(t, 'home-' + code)}
       <div class="badges">
         {badges(t)}
       </div>
@@ -617,7 +578,6 @@ def guide_page(g, phrases):
             + f'\n    <div class="cta"><h2>Hear every phrase</h2><p>All the phrases on this page '
               f'are in the {e(mode)} mode of Dạ, with audio in a Northern or Southern accent. '
               f'Record yourself and compare. 50 topics free in every mode, works offline, no ads.</p>'
-              f'{waitlist(t, g["slug"])}'
               f'<div class="badges">{badges(t)}</div></div>\n'
               f'    <h2>Keep reading</h2>\n    <ul>{related}</ul>\n'
               f'    <p class="wl-note">Updated {g["updated"]}. Phrases come straight from the Dạ app. '
