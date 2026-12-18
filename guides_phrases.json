@@ -1443,5 +1443,211 @@
    "vi": "em họ",
    "en": "younger cousin"
   }
+ ],
+ "kids/polite_words": [
+  {
+   "vi": "dạ",
+   "en": "yes (polite)"
+  },
+  {
+   "vi": "vâng",
+   "en": "yes, okay (polite)",
+   "south": "dạ vâng"
+  },
+  {
+   "vi": "ạ",
+   "en": "polite word at the end"
+  },
+  {
+   "vi": "thưa",
+   "en": "respectfully (to start)"
+  },
+  {
+   "vi": "xin",
+   "en": "please may I"
+  },
+  {
+   "vi": "mời",
+   "en": "please (inviting)"
+  },
+  {
+   "vi": "cảm ơn",
+   "en": "thank you"
+  },
+  {
+   "vi": "xin lỗi",
+   "en": "sorry"
+  },
+  {
+   "vi": "Thưa bà, con đi học ạ.",
+   "en": "Grandma, I’m off to school."
+  },
+  {
+   "vi": "Con mời ông uống nước ạ.",
+   "en": "Grandpa, please have some water."
+  },
+  {
+   "vi": "Dạ, con nghe rồi ạ.",
+   "en": "Yes, I heard you."
+  },
+  {
+   "vi": "Con xin ạ.",
+   "en": "Thank you. (receiving)"
+  }
+ ],
+ "kids/mealtime": [
+  {
+   "vi": "Con ăn nữa ạ.",
+   "en": "I’d like some more."
+  },
+  {
+   "vi": "Con no rồi.",
+   "en": "I’m full."
+  },
+  {
+   "vi": "Con xin thêm canh.",
+   "en": "More soup, please."
+  },
+  {
+   "vi": "Ngon quá!",
+   "en": "Yummy!"
+  },
+  {
+   "vi": "gắp thức ăn",
+   "en": "pick up food with chopsticks"
+  },
+  {
+   "vi": "Con không thích ăn rau.",
+   "en": "I don’t like vegetables."
+  },
+  {
+   "vi": "Ăn hết nhé.",
+   "en": "Finish it all up."
+  },
+  {
+   "vi": "rót nước",
+   "en": "pour water"
+  },
+  {
+   "vi": "lau miệng",
+   "en": "wipe your mouth"
+  },
+  {
+   "vi": "Con dọn bát nhé.",
+   "en": "I’ll clear the bowls.",
+   "south": "Con dọn chén nhé."
+  },
+  {
+   "vi": "Con ăn xong rồi ạ.",
+   "en": "I’ve finished eating."
+  },
+  {
+   "vi": "Mẹ nấu ngon nhất!",
+   "en": "Mom’s cooking is the best!",
+   "south": "Má nấu ngon nhất!"
+  }
+ ],
+ "kids/bath_time": [
+  {
+   "vi": "bồn tắm",
+   "en": "bathtub"
+  },
+  {
+   "vi": "xà phòng",
+   "en": "soap",
+   "south": "xà bông"
+  },
+  {
+   "vi": "dầu gội",
+   "en": "shampoo"
+  },
+  {
+   "vi": "bong bóng",
+   "en": "bubbles"
+  },
+  {
+   "vi": "nước ấm",
+   "en": "warm water"
+  },
+  {
+   "vi": "vòi hoa sen",
+   "en": "shower"
+  },
+  {
+   "vi": "gội đầu",
+   "en": "wash hair"
+  },
+  {
+   "vi": "khăn tắm",
+   "en": "towel"
+  },
+  {
+   "vi": "vịt cao su",
+   "en": "rubber duck"
+  },
+  {
+   "vi": "cắt móng tay",
+   "en": "cut nails"
+  },
+  {
+   "vi": "bàn chải đánh răng",
+   "en": "toothbrush"
+  },
+  {
+   "vi": "Thơm tho quá!",
+   "en": "You smell so nice!"
+  }
+ ],
+ "kids/bedtime": [
+  {
+   "vi": "cái gối",
+   "en": "pillow"
+  },
+  {
+   "vi": "cái chăn",
+   "en": "blanket",
+   "south": "cái mền"
+  },
+  {
+   "vi": "gấu ôm",
+   "en": "cuddly bear"
+  },
+  {
+   "vi": "ngáp",
+   "en": "yawn"
+  },
+  {
+   "vi": "hát ru",
+   "en": "lullaby"
+  },
+  {
+   "vi": "nằm mơ",
+   "en": "dream"
+  },
+  {
+   "vi": "ánh trăng",
+   "en": "moonlight"
+  },
+  {
+   "vi": "Con buồn ngủ rồi.",
+   "en": "I’m sleepy now."
+  },
+  {
+   "vi": "Mẹ kể chuyện đi!",
+   "en": "Mom, tell me a story!",
+   "south": "Má kể chuyện đi!"
+  },
+  {
+   "vi": "Tắt đèn nhé.",
+   "en": "Lights off now."
+  },
+  {
+   "vi": "Con chưa muốn ngủ.",
+   "en": "I don’t want to sleep yet."
+  },
+  {
+   "vi": "Chúc con ngủ ngon.",
+   "en": "Good night, sweetie."
+  }
  ]
 }
