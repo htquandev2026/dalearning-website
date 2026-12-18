@@ -3,7 +3,6 @@
 All page text lives in TEXT below; run `python build.py` after editing and
 commit the generated HTML. No dependencies.
 """
-import hashlib
 import html
 import json
 import re
@@ -30,7 +29,7 @@ GSC_VERIFY = None
 # None = no beacon on any page.
 CF_ANALYTICS_TOKEN = '205e384a48444730a3a52e6d4843a8fc'
 # Date of the last real change to the home pages (sitemap lastmod).
-SITE_UPDATED = '2026-12-07'
+SITE_UPDATED = '2026-11-30'
 PROFILES = [
     # ('YouTube', 'https://www.youtube.com/@...'),
 ]
@@ -40,7 +39,7 @@ LANGS = [('en', 'English', ''), ('vi', 'Tiếng Việt', 'vi/'),
 TEXT = {
     'en': {
         'title': 'Dạ: Learn Vietnamese for Family, Love & Travel',
-        'desc': 'Learn the Vietnamese your family actually speaks. 400 topics per mode, '
+        'desc': 'Learn the Vietnamese your family actually speaks. 200 topics per mode, '
                 'audio in Northern and Southern accents, works offline, no ads.',
         'h1': 'Speak Vietnamese with the people you love.',
         'lead': 'Dạ teaches the everyday Vietnamese of real families: greeting '
@@ -62,7 +61,7 @@ TEXT = {
         ],
         'feat_h': 'What is inside',
         'feats': [
-            ('📚', '400 topics per mode', 'More than 14,000 phrases, from first '
+            ('📚', '200 topics per mode', 'More than 7,000 phrases, from first '
              'greetings to toasts at a wedding.'),
             ('🗣️', 'North and South', 'Every phrase has audio in a Hanoi or '
              'Saigon accent. Pick the one your family uses.'),
@@ -98,7 +97,7 @@ TEXT = {
     },
     'vi': {
         'title': 'Dạ: Học tiếng Việt để nói chuyện với gia đình',
-        'desc': 'Học tiếng Việt mà gia đình bạn thật sự nói. 400 chủ đề mỗi chế độ, '
+        'desc': 'Học tiếng Việt mà gia đình bạn thật sự nói. 200 chủ đề mỗi chế độ, '
                 'âm giọng Bắc và Nam, dùng không cần mạng, không quảng cáo.',
         'h1': 'Nói tiếng Việt với những người bạn thương.',
         'lead': 'Dạ dạy tiếng Việt đời thường của các gia đình thật: chào ông bà, '
@@ -119,7 +118,7 @@ TEXT = {
         ],
         'feat_h': 'Có gì trong app',
         'feats': [
-            ('📚', '400 chủ đề mỗi chế độ', 'Hơn 14.000 câu, từ lời chào đầu '
+            ('📚', '200 chủ đề mỗi chế độ', 'Hơn 7.000 câu, từ lời chào đầu '
              'tiên đến lời chúc trong tiệc cưới.'),
             ('🗣️', 'Giọng Bắc và Nam', 'Câu nào cũng có âm thanh giọng Hà Nội '
              'hoặc Sài Gòn. Chọn giọng nhà bạn hay nói.'),
@@ -154,7 +153,7 @@ TEXT = {
     },
     'ko': {
         'title': 'Dạ: 가족과 함께 쓰는 베트남어',
-        'desc': '가족이 실제로 쓰는 베트남어를 배우세요. 모드별 400개 주제, '
+        'desc': '가족이 실제로 쓰는 베트남어를 배우세요. 모드별 200개 주제, '
                 '북부·남부 발음, 오프라인 사용, 광고 없음.',
         'h1': '사랑하는 사람과 베트남어로 이야기하세요.',
         'lead': 'Dạ는 실제 가족이 쓰는 생활 베트남어를 가르쳐요. 조부모님께 '
@@ -175,7 +174,7 @@ TEXT = {
         ],
         'feat_h': '앱에 담긴 것',
         'feats': [
-            ('📚', '모드별 400개 주제', '첫인사부터 결혼식 건배사까지 14,000개가 '
+            ('📚', '모드별 200개 주제', '첫인사부터 결혼식 건배사까지 7,000개가 '
              '넘는 표현.'),
             ('🗣️', '북부와 남부', '모든 표현에 하노이 또는 사이공 발음 오디오. '
              '가족이 쓰는 발음을 고르세요.'),
@@ -208,7 +207,7 @@ TEXT = {
     },
     'zh': {
         'title': 'Dạ:和家人說越南語',
-        'desc': '學會家人真正在說的越南語。每種模式 400 個主題,北部與南部口音,'
+        'desc': '學會家人真正在說的越南語。每種模式 200 個主題,北部與南部口音,'
                 '可離線使用,無廣告。',
         'h1': '用越南語和你愛的人聊天。',
         'lead': 'Dạ 教的是真實家庭的日常越南語:問候爺爺奶奶、晚餐聊天、'
@@ -226,7 +225,7 @@ TEXT = {
         ],
         'feat_h': 'App 裡有什麼',
         'feats': [
-            ('📚', '每種模式 400 個主題', '超過 14,000 句,從第一句問候到婚禮'
+            ('📚', '每種模式 200 個主題', '超過 7,000 句,從第一句問候到婚禮'
              '致詞。'),
             ('🗣️', '北部與南部', '每一句都有河內或西貢口音的音檔,選家人說'
              '的那一種。'),
@@ -337,19 +336,10 @@ table.phrases td:last-child { color: var(--muted); }
 .doc ol li, .doc ul li { margin: 4px 0; }
 .video { position: relative; aspect-ratio: 16 / 9; margin: 16px 0; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 16px; }
-.listen, .group-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
-  background: var(--soft); border-radius: 20px; padding: 14px 18px; margin: 0 0 20px; }
-.listen { margin: 16px 0 8px; }
-.listen p, .group-intro p { margin: 0; flex: 1 1 280px; color: var(--ink); }
-.listen .badge, .group-intro .badge { padding: 10px 18px; font-size: 15px; white-space: nowrap; }
 footer { border-top: 2px solid var(--line); margin-top: 48px; padding-top: 20px; color: var(--muted); font-size: 15px; }
 """
 
 e = html.escape
-
-
-# Changes whenever the CSS changes, so browsers never keep an old style.css.
-CSS_VERSION = hashlib.sha1(CSS.lstrip().encode('utf8')).hexdigest()[:8]
 
 
 def head(lang, title, desc, path, root, alternates=True, extra='', og_type='website'):
@@ -382,7 +372,7 @@ def head(lang, title, desc, path, root, alternates=True, extra='', og_type='webs
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap"></noscript>
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#FFF8EE">
-{gsc}<link rel="stylesheet" href="{root}style.css?v={CSS_VERSION}">
+{gsc}<link rel="stylesheet" href="{root}style.css">
 {extra}</head>
 <body>
 <main>
@@ -514,7 +504,7 @@ def load_phrases():
 
 def guide_cards(root, limit=None):
     by_slug = {g['slug']: g for g in GUIDES}
-    order = [by_slug[s] for _, _, ss in GROUPS for s in ss][:limit]
+    order = [by_slug[s] for _, ss in GROUPS for s in ss][:limit]
     return '\n'.join(
         f'    <a class="card guide" href="{root}guides/{g["slug"]}/"><h3>{e(g["h1"])}</h3>'
         f'<p>{e(g["desc"])}</p></a>' for g in order)
@@ -595,9 +585,6 @@ def guide_page(g, phrases):
             + f'  <article class="doc guide-page">\n'
               f'    <p class="crumbs"><a href="{root}">Dạ</a> / <a href="{root}guides/">Guides</a></p>\n'
               f'    <h1>{e(g["h1"])}</h1>\n{video}'
-              f'    <div class="listen"><p>🔊 Hear every phrase on this page in a Hanoi or '
-              f'Saigon accent, then practise it with the Tone Coach in the Dạ app. '
-              f'Free to start: 50 topics in every mode.</p>{practice_buttons()}</div>\n'
             + '\n'.join(out)
             + f'\n    <div class="cta"><h2>Hear every phrase</h2><p>All the phrases on this page '
               f'are in the {e(mode)} mode of Dạ, with audio in a Northern or Southern accent. '
@@ -610,48 +597,28 @@ def guide_page(g, phrases):
             + footer(t, root))
 
 
-# The guide index is grouped like the app's three modes. Each group opens with
-# who it is for and a button into the app: (heading, start-here line, slugs).
-GROUPS = [
-    ('For family & love',
-     'Start here if you have a Vietnamese partner, in-laws or grandparents to talk to.',
-     ['say-hello-to-grandma-in-vietnamese', 'vietnamese-phrases-for-in-laws',
-      'meeting-vietnamese-parents', 'vietnamese-dinner-phrases', 'i-love-you-in-vietnamese',
-      'vietnamese-family-terms', 'vietnamese-pronouns', 'tet-greetings',
-      'vietnamese-wedding-toast', 'learn-vietnamese-for-family']),
-    ('For kids & heritage learners',
-     'Start here if your child is growing up abroad, or you understand Vietnamese '
-     'but never learned to speak it.',
-     ['learn-vietnamese-for-kids', 'vietnamese-for-kids-at-home',
-      'heritage-vietnamese-learner']),
-    ('For everyday life & tones',
-     'Start here if you are travelling, living in Vietnam, or the tones keep tripping you up.',
-     ['vietnamese-tones', 'vietnamese-pronunciation-practice',
-      'northern-vs-southern-vietnamese', 'vietnamese-phrases-for-travel',
-      'learn-vietnamese-app-for-beginners']),
-]
-
-
-def practice_buttons(label='Practice in the Dạ app'):
-    """The app button(s) for the stores that are live."""
-    stores = [(u, n) for u, n in [(APP_STORE, 'iPhone & iPad'), (GOOGLE_PLAY, 'Android')] if u]
-    if len(stores) == 1:
-        return f'<a class="badge" href="{stores[0][0]}">{e(label)}</a>'
-    return ' '.join(f'<a class="badge" href="{u}">{e(label)} ({n})</a>' for u, n in stores)
+GROUPS = [('Start here', ['learn-vietnamese-for-family', 'learn-vietnamese-app-for-beginners',
+                          'heritage-vietnamese-learner']),
+          ('Family and kinship', ['say-hello-to-grandma-in-vietnamese', 'vietnamese-family-terms',
+                                  'vietnamese-pronouns', 'vietnamese-phrases-for-in-laws',
+                                  'meeting-vietnamese-parents', 'learn-vietnamese-for-kids']),
+          ('Sounds and accents', ['vietnamese-tones', 'vietnamese-pronunciation-practice',
+                                  'northern-vs-southern-vietnamese']),
+          ('Family occasions', ['vietnamese-dinner-phrases', 'tet-greetings',
+                                'vietnamese-wedding-toast', 'i-love-you-in-vietnamese']),
+          ('Travel', ['vietnamese-phrases-for-travel'])]
 
 
 def guides_index():
     root = '../'
     by_slug = {g['slug']: g for g in GUIDES}
-    listed = [s for _, _, ss in GROUPS for s in ss]
+    listed = [s for _, ss in GROUPS for s in ss]
     assert sorted(listed) == sorted(by_slug), 'GROUPS must list every guide once'
     card = lambda g: (f'    <a class="card guide" href="{root}guides/{g["slug"]}/"><h3>{e(g["h1"])}</h3>'
                       f'<p>{e(g["desc"])}</p></a>')
-    body = ''.join(f'  <h2>{e(h)}</h2>\n'
-                   f'  <div class="group-intro"><p>{e(intro)}</p>{practice_buttons()}</div>\n'
-                   '  <div class="grid">\n'
+    body = ''.join(f'  <h2>{e(h)}</h2>\n  <div class="grid">\n'
                    + '\n'.join(card(by_slug[s]) for s in ss) + '\n  </div>\n'
-                   for h, intro, ss in GROUPS)
+                   for h, ss in GROUPS)
     return (head('en', 'Free Vietnamese Guides for Families · Dạ',
                  'Free guides to the Vietnamese families speak: greetings for grandparents, '
                  'family terms, pronouns, tones, accents, in-laws, Tết and meals.', 'guides/', root,

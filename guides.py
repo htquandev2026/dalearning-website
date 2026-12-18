@@ -48,8 +48,7 @@ GUIDES = [
                   'a call that ends with a laugh is the one they will want to repeat.'),
             ('table', 1),
             ('h2', 'Habits that work at home'),
-            ('ul', ['Use the same Vietnamese words for daily routines: meals, bath, bed '
-                    '([the phrases for each](vietnamese-for-kids-at-home)).',
+            ('ul', ['Use the same Vietnamese words for daily routines: meals, bath, bed.',
                     'Five minutes a day beats an hour on Saturday.',
                     'Praise the try, not the accent. Correct by repeating the phrase '
                     'back the right way, not by saying “wrong”.',
@@ -746,78 +745,12 @@ GUIDES = [
             ('h2', 'Where Dạ fits'),
             ('p', 'Dạ is built for beginners who are learning Vietnamese for people: '
                   'grandparents, partners, in-laws, friends. It has three modes (Kids, Partner '
-                  '& family, Everyday), 400 topics in each, audio in a Northern or Southern '
+                  '& family, Everyday), 200 topics in each, audio in a Northern or Southern '
                   'accent, record-and-compare practice with a tone coach, and culture notes '
                   'that explain why people say what they say. It works offline, has no ads '
                   'and no accounts, and 50 topics in every mode are free. It is not a grammar '
                   'course or exam preparation. If that is your goal, pair it with a textbook '
                   'or a teacher.'),
-        ],
-    },
-    {
-        'slug': 'vietnamese-for-kids-at-home',
-        'keyword': 'vietnamese phrases for kids at home',
-        'cluster': ['speak vietnamese at home with kids', 'vietnamese daily routine words',
-                    'vietnamese bedtime phrases', 'teach toddler vietnamese'],
-        'title': 'Vietnamese for Kids at Home: Meals, Bath and Bedtime Phrases',
-        'desc': 'The short Vietnamese phrases parents use every day at home: polite words, '
-                'mealtime, bath and bedtime, with Northern and Southern words.',
-        'h1': 'Vietnamese for kids at home: meals, bath and bedtime',
-        'mode': 'kids',
-        'youtube': None,
-        'published': '2026-12-10', 'updated': '2026-12-10',
-        'related': ['learn-vietnamese-for-kids', 'say-hello-to-grandma-in-vietnamese',
-                    'vietnamese-family-terms', 'northern-vs-southern-vietnamese'],
-        'tables': [('Polite words every child uses', 'kids', 'polite_words', 12),
-                   ('At the table', 'kids', 'mealtime', 12, {'south': True}),
-                   ('Bath time', 'kids', 'bath_time', 12, {'south': True}),
-                   ('Bedtime', 'kids', 'bedtime', 12, {'south': True})],
-        'body': [
-            ('p', 'Children pick up a language from the things that happen every day. '
-                  'You do not need lessons or flashcards to start: you need the same '
-                  'few Vietnamese phrases at the same moments, every day. Breakfast, the '
-                  'bath and bedtime happen in every home, so they are the easiest place to '
-                  'begin, even if your own Vietnamese is not fluent.'),
-            ('h2', 'Pick one routine and keep it in Vietnamese'),
-            ('p', 'Trying to switch the whole house to Vietnamese at once rarely lasts. '
-                  'Choose one routine, say dinner or bedtime, and make that the Vietnamese '
-                  'part of the day. Once it feels normal, add another. A child who hears '
-                  '“Con no rồi” (I’m full) every evening will soon say it back.'),
-            ('h2', 'Polite words come first'),
-            ('p', 'In a Vietnamese home, how a child answers matters as much as what they '
-                  'say. “Dạ” is yes to a grown-up, and “ạ” at the end of a sentence makes it '
-                  'polite. “Thưa bà, con đi học ạ” (Grandma, I’m off to school) is the kind '
-                  'of sentence grandparents love to hear. More on greetings in [how to say '
-                  'hello to grandma in Vietnamese](say-hello-to-grandma-in-vietnamese).'),
-            ('table', 0),
-            ('h2', 'At the table'),
-            ('p', 'Meals are where Vietnamese families talk most. Children are taught to '
-                  'invite the elders to eat before they start, to say when they are full, '
-                  'and to thank whoever cooked. “Mẹ nấu ngon nhất!” (Mom’s cooking is the '
-                  'best!) works in every family. In the South, mẹ is often má and a bowl is '
-                  'chén rather than bát.'),
-            ('table', 1),
-            ('h2', 'Bath time and brushing teeth'),
-            ('p', 'Bath time is short, playful and repeated every day, which makes it '
-                  'perfect for naming things: soap, towel, bubbles, warm water. Name each '
-                  'thing as you hand it over and let your child repeat it.'),
-            ('table', 2),
-            ('h2', 'Bedtime'),
-            ('p', 'End the day in Vietnamese. A lullaby, a short story and “Chúc con ngủ '
-                  'ngon” (Good night, sweetie) are enough. If grandparents call in the '
-                  'evening, this is a natural moment for your child to say goodnight to '
-                  'them too.'),
-            ('table', 3),
-            ('h2', 'Tips that keep it going'),
-            ('ul', ['Use the accent your family speaks. If grandma says mền for blanket, '
-                    'use mền ([North or South?](northern-vs-southern-vietnamese)).',
-                    'Repeat, do not correct. If your child says it wrong, say it back the '
-                    'right way with a smile.',
-                    'Mix languages if you need to. A Vietnamese word in an English sentence '
-                    'is still a Vietnamese word learned.',
-                    'Short and daily beats long and weekly. Five minutes at bedtime is plenty.',
-                    'For the words for each relative, see [Vietnamese family '
-                    'terms](vietnamese-family-terms).']),
         ],
     },
 ]
